@@ -9,7 +9,7 @@ PICO HD Essentials reúne dois plugins independentes que formam a base da série
 | Plugin | Versão documentada | Responsabilidade |
 |---|---|---|
 | HD Render Core | 0.5.0 experimental | Densidade de renderização, desempenho e diagnóstico |
-| HD Display Manager | 0.4.0 experimental | Apresentação, câmera, escala da interface e ancoragem de imagens |
+| HD Display Manager | 0.5.0 experimental | Apresentação, câmera, interface HD e ancoragem de imagens |
 
 ## Por onde começar
 
@@ -18,6 +18,10 @@ PICO HD Essentials reúne dois plugins independentes que formam a base da série
 3. [Manual do HD Display Manager](HDDisplayManager.md)
 4. [Compatibilidade e validação](COMPATIBILIDADE.md)
 5. [English quick start](EN.md)
+
+## Recursos de interface
+
+A versão 0.5.0 acrescenta perfis independentes de escala, texto e indicadores em alta definição, windowskins HD opcionais e escolha individual do tamanho dos bustos. O desenvolvedor decide quais ajustes ficam disponíveis ao jogador.
 
 ## Escolha somente os recursos de que precisa
 

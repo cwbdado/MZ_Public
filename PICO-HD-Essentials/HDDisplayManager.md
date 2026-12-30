@@ -1,9 +1,9 @@
-# HD Display Manager 0.4.0
+# HD Display Manager 0.5.0
 
 [Voltar ao índice](README.md) | [HD Render Core](HDRenderCore.md)
 
 **Arquivo:** `HDDisplayManager.js`  
-**Versão:** 0.4.0 experimental  
+**Versão:** 0.5.0 experimental  
 **Requisitos:** RPG Maker MZ 1.10.0 e HDRenderCore API 1  
 **Autor:** DadoCWB
 
@@ -19,10 +19,17 @@ A seção Opções > Vídeo permite selecionar modo janela ou tela cheia, tamanh
 | DefaultUiScale | 1 | 0.8, 0.9, 1, 1.1, 1.25, 1.5 |
 | AllowPlayerUiScale | true | Permitir ajuste da interface pelo jogador |
 | UiSafeMargin | 0 | Margem segura adicional de 0 a 48 pixels lógicos |
+| DefaultDialogueUiScale / DefaultMenuUiScale / DefaultOtherUiScale | inherit | Escala de diálogos/mapa, menus e título/batalha |
+| AllowPlayerDialogueScale / AllowPlayerMenuScale / AllowPlayerOtherScale | false | Liberar o ajuste individual pelo jogador |
+| DefaultUiRasterDensity | 1 | Definição do texto e conteúdo: 1x, 2x ou 4x |
+| AllowPlayerUiRasterDensity | false | Liberar ajuste de definição do texto |
+| HdWindowskin | vazio | Arquivo opcional em img/system |
+| HdWindowskinDensity | 2 | Skin 2x (384 × 384) ou 4x (768 × 768) |
+| DefaultPortraitSizing | adaptive | Adaptativo ou fixo para bustos narrativos |
 
 Tamanhos de janela são solicitados em pixels CSS e limitados à área útil do monitor. Não há alteração da resolução do sistema operacional. Mudanças de janela ou tela cheia exigem confirmação em até 12 segundos para evitar configurações inacessíveis. Preferências confirmadas são salvas pelo ConfigManager. F4 alterna temporariamente a tela cheia no desktop; não grava essa escolha como preferência confirmada.
 
-No navegador, a tela de vídeo controla somente a qualidade de renderização; o modo tela cheia depende do navegador. A exportação web ainda precisa de validação prática.
+No navegador, o modo tela cheia e o tamanho da janela dependem do navegador. A tela de vídeo oferece a qualidade de renderização e os controles de interface permitidos pelo desenvolvedor. A exportação web ainda precisa de validação prática.
 
 ## 2. Câmera e zoom de mapa
 
@@ -63,6 +70,34 @@ HDDisplayManager.setUiScale(1.25);
 HDDisplayManager.getUiScale();
 ```
 
+### Perfis independentes (0.5.0)
+
+Cada perfil oferece Herdar ou 80%, 90%, 100%, 110%, 125% e 150%. Herdar usa a escala geral. O perfil de diálogo também governa as outras janelas do mapa; em batalha, as mensagens acompanham o perfil de batalha. Os limites da tabela anterior continuam válidos para a escala efetiva.
+
+Configurações de exemplo: diálogos 100%, menus 110% e título/batalha herdados. O desenvolvedor pode bloquear ajustes individuais; opções bloqueadas não aparecem ao jogador e o padrão definido no plugin prevalece sobre preferências antigas. As alterações se aplicam na criação da próxima cena.
+
+```js
+HDDisplayManager.setUiProfileScale("dialogue", 1.5);
+HDDisplayManager.setUiProfileScale("menu", 1.1);
+HDDisplayManager.setUiProfileScale("other", "inherit");
+HDDisplayManager.setUiRasterDensity(2);
+```
+
+### Texto em alta definição
+
+A densidade do conteúdo é independente das escalas e da resolução interna do Core. O plugin rasteriza textos, nomes, indicadores e timer nativos em bitmaps de maior definição. As dimensões lógicas, fontes, margens e regras de interação permanecem as mesmas. A densidade é limitada à capacidade de textura e a um orçamento de quatro megapixels por bitmap de conteúdo, podendo ser reduzida automaticamente. Artes e ícones rasterizados não ganham detalhes inexistentes; sprites personalizados exigem integração própria.
+
+Em 150% de interface, um conteúdo lógico de 824 × 152 px foi validado com canvas 3296 × 608 px em 4x. O tamanho lógico continua igual com definição 1x. Para diagnosticar, consulte HDDisplayManager.status().uiQuality.
+
+### Windowskin HD personalizada
+
+1. Crie uma arte HD mantendo as posições lógicas do template 192 × 192 do MZ: moldura, fundo, cursor, setas, pausa e paleta.
+2. Exporte em 384 × 384 para 2x ou 768 × 768 para 4x.
+3. Coloque o PNG em img/system e selecione o arquivo em Windowskin HD opcional.
+4. Selecione a densidade correspondente e reinicie o playtest.
+
+O arquivo Window.png permanece intacto. A skin HD válida fornece a sua paleta de texto. Quando o arquivo está ausente ou suas dimensões estão incorretas, o plugin retorna à skin original. Deixe o parâmetro vazio para usar o comportamento nativo.
+
 ## 4. Imagens, bustos e HUDs
 
 Use o comando nativo **Mostrar Imagem** e, em seguida, **Ancorar imagem existente** (SetPictureAnchor). Escolha o ID da imagem já exibida. As coordenadas X/Y nativas passam a representar deslocamentos relativos à âncora.
@@ -77,6 +112,7 @@ Use o comando nativo **Mostrar Imagem** e, em seguida, **Ancorar imagem existent
 | Layer | below (atrás das janelas) ou above (acima) |
 | FollowUi | Acompanha a escala efetiva da UI |
 | Fit | none ou contain (redução proporcional para caber) |
+| PortraitSizing | default, adaptive ou fixed; somente imagens no espaço livre do diálogo |
 | MaxWidth / MaxHeight | 1 a 100% da área de ajuste |
 | Clamp | Mantém a imagem dentro da área, quando couber |
 | DialogueOnly | Oculta a imagem fora do diálogo visível |
@@ -92,6 +128,15 @@ Use o comando nativo **Mostrar Imagem** e, em seguida, **Ancorar imagem existent
 A imagem mantém o funcionamento nativo de movimento, rotação, opacidade e tonalidade. Mostrar uma nova imagem com o mesmo ID ou apagar a imagem remove a âncora. Remover âncora (ClearPictureAnchor) devolve a interpretação nativa de X/Y.
 
 Imagens ancoradas não recebem a transformação de zoom, tremor, flash ou brilho do spriteset, mas continuam respondendo às transições de cena e à tonalidade da própria imagem. Imagens não ancoradas continuam nativas. A configuração da âncora é preservada no save.
+
+### Modos de tamanho dos bustos (0.4.1)
+
+O parâmetro Tamanho dos bustos (DefaultPortraitSizing) define o padrão, adaptativo ou fixo. No comando Ancorar imagem existente, Tamanho do busto (PortraitSizing) permite herdar ou substituir a política global por imagem.
+
+- Adaptativo: respeita o ajuste proporcional e o espaço livre do diálogo.
+- Fixo: conserva a escala nativa do evento mesmo quando a interface muda. Não força o ajuste proporcional; com Clamp, utiliza a área segura completa. O busto pode aparecer atrás da caixa de texto. Use a camada below para manter o texto na frente.
+
+Eventos e saves antigos sem a opção herdam a configuração do plugin. Imagens comuns e HUDs não são afetados.
 
 ### Exemplo: HUD de canto
 
@@ -115,7 +160,9 @@ HDDisplayManager.setPictureAnchor(20, {
 | status() | Diagnóstico da apresentação, mundo, interface e âncoras |
 | getWorldZoom(), setWorldZoom(value, duration), resetWorldZoom(duration) | Controle da câmera |
 | worldToView(x,y) | Converter posição do mundo antes do zoom nativo |
-| getUiScale(), setUiScale(scale) | Preferência de escala da interface |
+| getUiScale(), setUiScale(scale) | Preferência geral de escala |
+| getUiProfileScale(profile), setUiProfileScale(profile, value) | Perfil dialogue, menu ou other; escala ou inherit |
+| getUiRasterDensity(), setUiRasterDensity(value) | Definição desejada do texto: 1, 2 ou 4 |
 | uiToScreen(x,y), screenToUi(x,y) | Converter coordenadas de interface e tela |
 | setPictureAnchor(id, options), clearPictureAnchor(id) | Configurar e remover âncoras de imagens |
 | getPictureAnchor(id), getPictureLayout(id) | Consultar configuração e layout da imagem |

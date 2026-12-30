@@ -6,7 +6,7 @@
 
 - RPG Maker MZ 1.10.0 para usar os dois plugins. O Core isolado exige MZ 1.9.0 ou superior, mas a validação de referência foi feita na 1.10.0.
 - HDRenderCore.js versão 0.5.0.
-- HDDisplayManager.js versão 0.4.0, caso queira câmera e apresentação.
+- HDDisplayManager.js versão 0.5.0, caso queira câmera e apresentação.
 - Uma cópia de segurança do projeto antes de instalar plugins experimentais.
 
 Copie os arquivos obtidos na distribuição autorizada para a pasta `js/plugins` do seu projeto. No Gerenciador de Plugins, mantenha os nomes originais dos arquivos e ative na seguinte ordem:
@@ -35,8 +35,18 @@ Para um novo projeto, o modelo Básico + Layout HD do MZ 1.10.0 é uma boa refer
 | Tamanho inicial da janela | HD |
 | Zoom do mundo | 1.00 |
 | Escala da interface | 100% |
+| Perfis de diálogo, menu e outras cenas | Herdar inicialmente |
+| Definição do texto | 2x para testar; 1x para compatibilidade nativa |
+| Windowskin HD | Opcional; mantenha vazia se não possui uma arte HD |
 
 Reinicie o playtest após alterar parâmetros no editor. Em Opções > Vídeo, verifique o tamanho da janela, a qualidade e a escala da interface. Teste mapas, mensagens, escolhas, menus, batalha e entrada por mouse ou gamepad antes de distribuir o jogo.
+
+## Interface HD em poucos passos
+
+1. No Display Manager, configure a escala geral e os perfis de diálogos/mapa, menus e título/batalha.
+2. Escolha 1x, 2x ou 4x em Definição do texto. Essa qualidade é independente do tamanho da janela.
+3. Para uma skin HD, coloque uma arte 384 × 384 (2x) ou 768 × 768 (4x) em `img/system`. Selecione o arquivo e a densidade nos parâmetros do plugin. A grade lógica deve continuar 192 × 192.
+4. Habilite somente os ajustes que você deseja disponibilizar ao jogador. Reinicie o playtest e use Opções > Vídeo para comparar.
 
 ## Três resoluções diferentes
 
