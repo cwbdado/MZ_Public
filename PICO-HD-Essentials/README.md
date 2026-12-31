@@ -9,7 +9,7 @@ PICO HD Essentials reúne dois plugins independentes que formam a base da série
 | Plugin | Versão documentada | Responsabilidade |
 |---|---|---|
 | HD Render Core | 0.5.0 experimental | Densidade de renderização, desempenho e diagnóstico |
-| HD Display Manager | 0.5.0 experimental | Apresentação, câmera, interface HD e ancoragem de imagens |
+| HD Display Manager | 0.6.4 experimental | Apresentação, câmera, composição da interface, perfis rápidos e âncoras |
 
 ## Por onde começar
 
@@ -19,9 +19,16 @@ PICO HD Essentials reúne dois plugins independentes que formam a base da série
 4. [Compatibilidade e validação](COMPATIBILIDADE.md)
 5. [English quick start](EN.md)
 
-## Recursos de interface
+## Principais recursos
 
-A versão 0.5.0 acrescenta perfis independentes de escala, texto e indicadores em alta definição, windowskins HD opcionais e escolha individual do tamanho dos bustos. O desenvolvedor decide quais ajustes ficam disponíveis ao jogador.
+- Renderização de 1x a 4x pelo Core, com ajuste automático e otimização de filtros neutros.
+- Zoom do mundo independente da interface, preservando a grade e as regras de passagem.
+- Texto e indicadores em alta definição, windowskins HD opcionais e âncoras para imagens, bustos e HUDs.
+- Três perfis de layout: Original, HD e Personalizado, com controle da disposição de diálogos, menus, título e batalha.
+- Cinco perfis rápidos de vídeo para facilitar a escolha do jogador, com escala solicitada e efetivamente aplicada.
+- Controle completo pelo desenvolvedor: liberação de ajustes individuais ou bloqueio de toda a seção Vídeo, com modo inicial de tela cheia opcional.
+
+A alteração do tamanho da janela ou do modo de exibição é confirmada antes de ser salva. Na ausência de confirmação, a configuração anterior é restaurada em 12 segundos, inclusive se a janela perder o foco.
 
 ## Escolha somente os recursos de que precisa
 
@@ -31,7 +38,9 @@ O par Essentials não substitui as artes originais por artes HD automaticamente.
 
 ## Estado do desenvolvimento
 
-Documentação das versões experimentais verificadas em 30/12/2026. O ambiente de referência é RPG Maker MZ 1.10.0, NW.js 0.48.4 e Windows. A compatibilidade com configurações diferentes não é presumida.
+Documentação do Core 0.5.0 e Display Manager 0.6.4, versões experimentais verificadas em 30/12/2026. O ambiente de referência é RPG Maker MZ 1.10.0, NW.js 0.48.4 e Windows.
+
+Os testes incluem resoluções lógicas HD, Full HD, 4:3 e compacta, restauração de vídeo, persistência de preferências, limites de composição e proteção das configurações do desenvolvedor. Consulte [os resultados e as limitações](COMPATIBILIDADE.md). Ainda não se trata de uma versão final nem de uma certificação em todos os dispositivos.
 
 Esta pasta contém documentação pública. Os arquivos JavaScript, projetos de demonstração e pacotes de distribuição não estão incluídos aqui.
 

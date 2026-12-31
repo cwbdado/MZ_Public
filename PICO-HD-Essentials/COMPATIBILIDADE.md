@@ -41,7 +41,22 @@ Na 0.5.0, 33 verificações de perfis, renderização e menus, 12 de skins ausen
 
 O laboratório foi complementado com estações de texto 1x/2x/4x, comparação de skins, perfis independentes, bustos fixos/adaptativos, posições de mensagem, escolhas, entrada numérica, diagnóstico, restauração e fuga pelo comando nativo. Os 35 testes distintos dessas estações são separados dos testes do plugin; falhas iniciais do roteiro automatizado foram corrigidas e os passos restantes validados.
 
-Os 476 testes de 0.4.0 não são atribuídos às versões seguintes. Ainda não há uma regressão ampla completa da 0.5.0 nem um benchmark geral de desempenho das novas janelas HD.
+Os 476 testes de 0.4.0 não são atribuídos às versões seguintes. As verificações abaixo foram realizadas em rodadas posteriores, geralmente com apenas Core e Display Manager ativos, e não constituem uma única suíte de regressão da versão final.
+
+| Versão/etapa | Resultado |
+|---|---:|
+| 0.6.0: perfis Original, HD e Personalizado, 1280 × 720 e 816 × 624; compatibilidade oficial e estação interativa | 178/178 |
+| 0.6.0: auditoria de cenas, operações, controles e limites | 554/557 |
+| 0.6.1: formação lateral e limites extremos | 83/83 |
+| 0.6.2: painel contextual, restauração sem foco e carga | 51/51 |
+| 0.6.3: perfis rápidos, persistência, ajustes protegidos e ocultação do seletor | 100/100 |
+| 0.6.4: bloqueio geral, opções liberadas e tela cheia inicial definida pelo desenvolvedor | 51/51 |
+
+A auditoria de 0.6.0 incluiu três resoluções lógicas (1280 × 720, 1920 × 1080 e 1024 × 768), extremos em 816 × 624, operações de salvamento, itens, habilidades, equipamentos, formação, loja, seleção de alvos, retorno de batalha, opções e entrada simulada por controle. Os três desvios referem-se à mesma extrapolação de seis pixels da janela nativa de seleção de aliados no perfil Original, reproduzida sem plugins. A auditoria revelou ainda compressão de atores em configurações laterais extremas, corrigida em 0.6.1. O posicionamento em Full HD lógico foi validado nos dois perfis adaptativos; o retorno completo ao mapa foi repetido em HD, compacto e perfil HD em Full HD, não em Personalizado Full HD nessa rodada.
+
+Em 0.6.2, o painel contextual foi testado em HD e compacto. A entrada real em tela cheia e a reversão foram testadas na janela HD, no monitor físico disponível. O temporizador de recuperação foi validado também com a cena inativa. Em 0.6.3, verificou-se o efeito dos perfis sobre qualidade, rasterização e escala, a persistência em arquivo e ao reabrir o processo, e o respeito às opções bloqueadas, inclusive a ocultação opcional do seletor. Em 0.6.4, os três cenários testados partiram de preferências antigas conflitantes: bloqueado, liberado e bloqueado com tela cheia inicial. Foram confirmados a proteção dos atalhos habilitados de vídeo, o acesso às opções nativas, o funcionamento dos comandos do desenvolvedor e a consistência da renderização.
+
+Os números referem-se a verificações específicas em ambiente de teste. As primeiras tentativas de roteiros com problemas de inicialização, foco ou procedimento não são somadas às rodadas finais. Ainda é necessária uma rodada ampla de regressão da combinação 0.6.4 com outros plugins.
 
 ## Desempenho (versão 0.4.0)
 
@@ -54,6 +69,21 @@ Cenário de estresse com mapa de 160 × 120 tiles, 19.200 células e 120 eventos
 | Full HD lógico, com Display Manager | 2x | 3840 × 2160 | 30,51 |
 
 Cada cenário teve 90 amostras, descartando 15 quadros iniciais. Os casos comparáveis 1x/2x foram repetidos duas vezes. Na comparação em HD lógico 2x, o tempo mediano de CPU foi aproximadamente 5 ms em ambos os casos. Não foi observada regressão relevante do Display Manager, mas também não é possível concluir que ele acelere o renderizador. O valor Full HD lógico inclui maior região visível do mapa e não representa a apresentação física de um layout 1280 × 720 em 1920 × 1080.
+
+## Desempenho (versão 0.6.2)
+
+Nova medição no Core 0.5.0 com apenas Essentials ativo, mapa sintético de 160 × 120 tiles (19.200 células), 120 eventos e movimento de câmera. Mediana de seis amostras do contador FPS do MZ, com um segundo por amostra após aquecimento de 1,8 s. As dimensões de buffer são internas.
+
+| Resolução lógica | Modo | Buffer efetivo | FPS mediano |
+|---|---|---|---:|
+| 1280 × 720 | 1x | 1280 × 720 | 59,5 |
+| 1280 × 720 | 2x | 2560 × 1440 | 60,0 |
+| 1280 × 720 | Automático (1x efetivo) | 1280 × 720 | 57,5 |
+| 1920 × 1080 | 1x | 1920 × 1080 | 35,0 |
+| 1920 × 1080 | 2x | 3840 × 2160 | 27,0 |
+| 1920 × 1080 | Automático (1x efetivo) | 1920 × 1080 | 32,5 |
+
+O framebuffer permaneceu consistente nos testes. A renderização de 2x em Full HD lógico teve diferença entre contadores de ticks e atualizações da cena, portanto os números de FPS são indicativos e não um ensaio de GPU controlado. O monitor físico usado era 1366 × 768. Neste cenário, 1280 × 720 lógico em 2x apresentou melhor equilíbrio. Não há garantia de atingir esses resultados em outro hardware. Esta medição não é um benchmark novo de 0.6.4.
 
 ## Limites e verificações pendentes
 

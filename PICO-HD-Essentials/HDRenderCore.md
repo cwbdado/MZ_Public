@@ -35,7 +35,7 @@ A densidade 1x mantém o Core ativo: não equivale a desinstalar o plugin. O Cor
 
 Na estratégia automática, três amostras baixas consecutivas permitem reduzir a densidade; quinze estáveis podem permitir aumentá-la. Um nível que já falhou por FPS não volta a ser tentado na mesma sessão automática. A alteração do modo reinicia essa avaliação. Não há garantia de atingir 60 FPS em todo hardware.
 
-Quando o Display Manager estiver ativo, sua configuração de qualidade determina o modo e o limite utilizados pelo Core durante a apresentação.
+Quando o Display Manager estiver ativo, sua configuração de qualidade determina o modo e o limite utilizados pelo Core durante a apresentação. Os perfis rápidos do Display Manager 0.6.4 podem aplicar qualidade Original (1x), Automática ou Alta (2x) sem modificar a resolução lógica.
 
 ## Atalhos
 
@@ -46,7 +46,7 @@ Quando o Display Manager estiver ativo, sua configuração de qualidade determin
 | F7 | Alternar painel de diagnóstico |
 | F8 | Console nativo do playtest |
 
-Por padrão, os atalhos e o painel são usados apenas no playtest. A seleção feita diretamente no Core durante a execução não é persistida após reiniciar. As preferências de vídeo confirmadas pelo Display Manager são armazenadas separadamente.
+Por padrão, os atalhos e o painel são usados apenas no playtest. A seleção feita diretamente no Core durante a execução não é persistida após reiniciar. As preferências de vídeo confirmadas pelo Display Manager são armazenadas separadamente. Quando a chave geral AllowPlayerVideoSettings do Display Manager 0.6.4 está desativada, os atalhos de execução habilitados do Core são bloqueados. As chamadas explícitas da API do Core continuam disponíveis ao desenvolvedor.
 
 ## API pública
 
